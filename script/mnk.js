@@ -82,32 +82,32 @@ function createProxyGroups(nodes) {
     const autoGroup = {
         name: "Auto", type: "fallback",
         proxies: [...HK, ...TW, ...SG, ...JP, ...US, ...DE, ...Other]
-            .filter(n => /1\.|2\./i.test(n))
+            .filter(n => /[12]\./i.test(n))
     };
     const highMultiplierGroup = {name: "高倍率", type: "select", proxies: HighMultiplier};
 
     const serviceGroups = [
         {
             name: "YouTube", type: "fallback",
-            proxies: [...HK, ...TW, ...SG, ...JP, ...US].filter(n => /1\.|2\.|3\./i.test(n))
+            proxies: [...HK, ...TW, ...SG, ...JP, ...US].filter(n => /[123]\./i.test(n))
         },
-        {name: "Google", type: "url-test", proxies: [...TW, ...SG, ...JP, ...US]},
-        {name: "Gemini", type: "fallback", proxies: [...SG, ...JP, ...US]},
-        {name: "ChatGPT", type: "fallback", proxies: [...SG, ...JP, ...US]},
+        {name: "Google", type: "fallback", proxies: [...SG, ...TW, ...JP, ...US, ...Other]},
+        {name: "Gemini", type: "fallback", proxies: [...SG, ...JP, ...US, ...Other]},
+        {name: "ChatGPT", type: "fallback", proxies: [...SG, ...JP, ...US, ...Other]},
         {
             name: "X", type: "fallback",
-            proxies: [...US, ...JP, ...SG, ...TW, ...HK, ...DE]
+            proxies: [...US, ...JP, ...SG, ...TW, ...HK, ...DE, ...Other]
         },
         {
             name: "TikTok", type: "fallback",
-            proxies: [...TW, ...US, ...JP, ...SG, ...HK]
+            proxies: [...TW, ...US, ...JP, ...SG, ...HK, ...Other]
         },
         {name: "Telegram", type: "url-test", proxies: [...HK, ...TW, ...SG, ...JP]},
-        {name: "BBC", type: "fallback", proxies: [...HK, ...SG, ...UK, ...DE, ...NL, ...JP, ...US,]},
-        {name: "Github", type: "fallback", proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE].filter(n => /1\.|2\./i.test(n))},
+        {name: "BBC", type: "fallback", proxies: [...HK, ...SG, ...UK, ...DE, ...NL, ...JP, ...US, ...Other]},
+        {name: "Github", type: "fallback", proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[12]\./i.test(n))},
         {
             name: "Twitch", type: "fallback",
-            proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE].filter(n => /1\.|2\./i.test(n))
+            proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[12]\./i.test(n))
         },
     ];
 
