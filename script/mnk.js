@@ -96,11 +96,11 @@ function createProxyGroups(nodes) {
         {name: "ChatGPT", type: "fallback", proxies: [...TW, ...SG, ...JP, ...US]},
         {
             name: "X", type: "fallback",
-            proxies: [...US, ...JP, ...SG, ...TW, ...HK, ...DE].filter(n => /1.0|1.2|1.5|2.0/i.test(n))
+            proxies: [...US, ...JP, ...SG, ...TW, ...HK, ...DE]
         },
         {
             name: "TikTok", type: "fallback",
-            proxies: [...US, ...TW, ...JP, ...SG, ...HK].filter(n => /1.0|1.2|1.5|2.0/i.test(n))
+            proxies: [...TW, ...JP, ...SG, ...HK]
         },
         {name: "Telegram", type: "url-test", proxies: [...HK, ...TW, ...SG, ...JP]},
         {name: "BBC", type: "fallback", proxies: [...HK, ...SG, ...UK, ...DE, ...NL, ...JP, ...US,]},
