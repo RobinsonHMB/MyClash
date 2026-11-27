@@ -102,7 +102,7 @@ function createProxyGroups(nodes) {
             name: "TikTok", type: "fallback",
             proxies: [...TW, ...US, ...JP, ...SG, ...HK, ...Other]
         },
-        {name: "Telegram", type: "url-test", proxies: [...HK, ...TW, ...SG, ...JP]},
+        {name: "Telegram", type: "url-test", proxies: [...HK, ...TW, ...SG, ...JP].filter(n => /[123]\./i.test(n))},
         {name: "BBC", type: "fallback", proxies: [...HK, ...SG, ...UK, ...DE, ...NL, ...JP, ...US, ...Other]},
         {name: "Github", type: "fallback", proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[12]\./i.test(n))},
         {
