@@ -82,7 +82,7 @@ function createProxyGroups(nodes) {
     const autoGroup = {
         name: "Auto", type: "fallback",
         proxies: [...HK, ...TW, ...SG, ...JP, ...US, ...DE, ...Other]
-            .filter(n => /1.0|1.2|1.5|2.0/i.test(n))
+            .filter(n => /1.|2./i.test(n))
     };
     const highMultiplierGroup = {name: "高倍率", type: "select", proxies: HighMultiplier};
 
@@ -104,7 +104,7 @@ function createProxyGroups(nodes) {
         },
         {name: "Telegram", type: "url-test", proxies: [...HK, ...TW, ...SG, ...JP]},
         {name: "BBC", type: "fallback", proxies: [...HK, ...SG, ...UK, ...DE, ...NL, ...JP, ...US,]},
-        {name: "Github", type: "fallback", proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE]},
+        {name: "Github", type: "fallback", proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE].filter(n => /1.|2./i.test(n))},
         {
             name: "Twitch", type: "fallback",
             proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE].filter(n => /1.|2./i.test(n))
