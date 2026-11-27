@@ -89,7 +89,7 @@ function createProxyGroups(nodes) {
     const serviceGroups = [
         {
             name: "YouTube", type: "url-test",
-            proxies: [...HK, ...TW, ...SG, ...JP, ...US].filter(n => /1.0|1.2/i.test(n))
+            proxies: [...HK, ...TW, ...SG, ...JP, ...US].filter(n => /1.0|1.2|2.0|3.0/i.test(n))
         },
         {name: "Google", type: "url-test", proxies: [...TW, ...SG, ...JP, ...US]},
         {name: "Gemini", type: "fallback", proxies: [...TW, ...SG, ...JP, ...US]},
@@ -100,7 +100,7 @@ function createProxyGroups(nodes) {
         },
         {
             name: "TikTok", type: "fallback",
-            proxies: [...TW, ...JP, ...SG, ...HK]
+            proxies: [...TW, ...US, ...JP, ...SG, ...HK]
         },
         {name: "Telegram", type: "url-test", proxies: [...HK, ...TW, ...SG, ...JP]},
         {name: "BBC", type: "fallback", proxies: [...HK, ...SG, ...UK, ...DE, ...NL, ...JP, ...US,]},
