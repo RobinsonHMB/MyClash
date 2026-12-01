@@ -93,7 +93,7 @@ function createProxyGroups(nodes) {
         },
         {
             name: "Google", type: "fallback",
-            proxies: [...SG, ...TW, ...JP, ...US, ...Other].filter(n => /[012]\./i.test(n)).concat(["Default"])
+            proxies: [...SG, ...TW, ...JP, ...US, ...Other].filter(n => /[01]\./i.test(n)).concat(["Default"])
         },
         {
             name: "Gemini", type: "fallback",
@@ -109,19 +109,19 @@ function createProxyGroups(nodes) {
         },
         {
             name: "Telegram", type: "url-test",
-            proxies: [...HK, ...TW, ...SG, ...JP].filter(n => /[012]\./i.test(n))
+            proxies: [...HK, ...TW, ...SG, ...JP].filter(n => /[01]\./i.test(n))
         },
         {
             name: "BBC", type: "fallback",
-            proxies: [...HK, ...SG, ...UK, ...DE, ...NL, ...JP, ...US, ...Other].filter(n => /[012]\./i.test(n)).concat(["Default"])
+            proxies: [...HK, ...SG, ...UK, ...DE, ...NL, ...JP, ...US, ...Other].filter(n => /[01]\./i.test(n)).concat(["Default"])
         },
         {
             name: "Github", type: "fallback",
-            proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[012]\.|V6/i.test(n)).concat(["Default"])
+            proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[01]\.|V6/i.test(n)).concat(["Default"])
         },
         {
             name: "Twitch", type: "fallback",
-            proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[012]\.|V6/i.test(n)).concat(["Default"])
+            proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[01]\.|V6/i.test(n)).concat(["Default"])
         },
     ];
 
