@@ -89,25 +89,25 @@ function createProxyGroups(nodes) {
     const serviceGroups = [
         {
             name: "YouTube", type: "fallback",
-            proxies: [...HK, ...TW, ...SG, ...JP, ...US].filter(n => /[123]\./i.test(n)).push(defaultGroup.name)
+            proxies: [...HK, ...TW, ...SG, ...JP, ...US].filter(n => /[123]\./i.test(n))
         },
-        {name: "Google", type: "fallback", proxies: [...SG, ...TW, ...JP, ...US, ...Other].push(defaultGroup.name)},
-        {name: "Gemini", type: "fallback", proxies: [...SG, ...JP, ...US, ...Other].push(defaultGroup.name)},
-        {name: "ChatGPT", type: "fallback", proxies: [...SG, ...JP, ...US, ...Other].push(defaultGroup.name)},
+        {name: "Google", type: "fallback", proxies: [...SG, ...TW, ...JP, ...US, ...Other]},
+        {name: "Gemini", type: "fallback", proxies: [...SG, ...JP, ...US, ...Other]},
+        {name: "ChatGPT", type: "fallback", proxies: [...SG, ...JP, ...US, ...Other]},
         {
             name: "X", type: "fallback",
-            proxies: [...US, ...JP, ...SG, ...TW, ...HK, ...DE, ...Other].push(defaultGroup.name)
+            proxies: [...US, ...JP, ...SG, ...TW, ...HK, ...DE, ...Other]
         },
         // {
         //     name: "TikTok", type: "fallback",
         //     proxies: [...US, ...TW, ...JP, ...SG, ...HK, ...Other]
         // },
         {name: "Telegram", type: "url-test", proxies: [...HK, ...TW, ...SG, ...JP].filter(n => /[123]\./i.test(n))},
-        {name: "BBC", type: "fallback", proxies: [...HK, ...SG, ...UK, ...DE, ...NL, ...JP, ...US, ...Other].push(defaultGroup.name)},
-        {name: "Github", type: "fallback", proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[12]\./i.test(n)).push(defaultGroup.name)},
+        {name: "BBC", type: "fallback", proxies: [...HK, ...SG, ...UK, ...DE, ...NL, ...JP, ...US, ...Other]},
+        {name: "Github", type: "fallback", proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[12]\./i.test(n))},
         {
             name: "Twitch", type: "fallback",
-            proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[12]\./i.test(n)).push(defaultGroup.name)
+            proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[12]\./i.test(n))
         },
     ];
 
