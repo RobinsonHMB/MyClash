@@ -98,10 +98,6 @@ function createProxyGroups(nodes) {
             name: "X", type: "fallback",
             proxies: [...US, ...JP, ...SG, ...TW, ...HK, ...DE, ...Other]
         },
-        // {
-        //     name: "TikTok", type: "fallback",
-        //     proxies: [...US, ...TW, ...JP, ...SG, ...HK, ...Other]
-        // },
         {name: "Telegram", type: "url-test", proxies: [...HK, ...TW, ...SG, ...JP].filter(n => /[123]\./i.test(n))},
         {name: "BBC", type: "fallback", proxies: [...HK, ...SG, ...UK, ...DE, ...NL, ...JP, ...US, ...Other]},
         {name: "Github", type: "fallback", proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[12]\./i.test(n))},
@@ -175,7 +171,6 @@ function getRules() {
         "DOMAIN-KEYWORD,gmail,Google",
 
         // 海外服务
-        // "DOMAIN-KEYWORD,tiktok,TikTok",
         "DOMAIN-SUFFIX,chinadigitaltimes.net,Google",
         "DOMAIN-KEYWORD,github,Github",
         "DOMAIN-SUFFIX,bbc.com,BBC",
