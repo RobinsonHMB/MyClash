@@ -82,14 +82,14 @@ function createProxyGroups(nodes) {
     const autoGroup = {
         name: "Auto", type: "fallback",
         proxies: [...HK, ...TW, ...SG, ...JP, ...US, ...DE, ...Other]
-            .filter(n => /[012]\./i.test(n))
+            .filter(n => /[012]\.|V6/i.test(n))
     };
     const highMultiplierGroup = {name: "高倍率", type: "select", proxies: HighMultiplier};
 
     const serviceGroups = [
         {
             name: "YouTube", type: "fallback",
-            proxies: [...HK, ...TW, ...SG, ...JP, ...US].filter(n => /[0123]\./i.test(n)).concat(["Default"])
+            proxies: [...HK, ...TW, ...SG, ...JP, ...US].filter(n => /[0123]\.|V6/i.test(n)).concat(["Default"])
         },
         {
             name: "Google", type: "fallback",
@@ -117,11 +117,11 @@ function createProxyGroups(nodes) {
         },
         {
             name: "Github", type: "fallback",
-            proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[012]\./i.test(n)).concat(["Default"])
+            proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[012]\.|V6/i.test(n)).concat(["Default"])
         },
         {
             name: "Twitch", type: "fallback",
-            proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[012]\./i.test(n)).concat(["Default"])
+            proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[012]\.|V6/i.test(n)).concat(["Default"])
         },
     ];
 
