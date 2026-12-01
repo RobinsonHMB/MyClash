@@ -113,7 +113,7 @@ function createProxyGroups(nodes) {
         },
         {
             name: "BBC", type: "fallback",
-            proxies: [...HK, ...SG, ...UK, ...DE, ...NL, ...JP, ...US, ...Other].filter(n => /[01]\./i.test(n)).concat(["Default"])
+            proxies: [...HK, ...SG, ...UK, ...DE, ...NL, ...JP, ...US, ...Other].filter(n => /[012]\./i.test(n)).concat(["Default"])
         },
         {
             name: "Github", type: "fallback",
