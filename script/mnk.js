@@ -97,11 +97,11 @@ function createProxyGroups(nodes) {
         },
         {
             name: "Gemini", type: "fallback",
-            proxies: [...SG, ...JP, ...US, ...Other].filter(n => /[012]\./i.test(n)).concat(["Default"])
+            proxies: [...SG, ...TW, ...JP, ...US, ...Other].filter(n => /[012]\./i.test(n)).concat(["Default"])
         },
         {
             name: "ChatGPT", type: "fallback",
-            proxies: [...SG, ...JP, ...US, ...Other].filter(n => /[012]\./i.test(n)).concat(["Default"])
+            proxies: [...SG, ...TW, ...JP, ...US, ...Other].filter(n => /[012]\./i.test(n)).concat(["Default"])
         },
         {
             name: "X", type: "fallback",
