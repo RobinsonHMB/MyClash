@@ -27,7 +27,7 @@ const testURL = "https://www.gstatic.com/generate_204";
 const main = function (config) {
     // 删除流量、重置时间、套餐到期等说明节点。
     config.proxies = (config.proxies || []).filter(
-        ({name}) => !/官网|试验|更新|套餐|剩余|流量|重置|到期|IPV6/i.test(name)
+        ({name}) => !/官网|试验|更新|套餐|剩余|流量|重置|到期/i.test(name)
     );
 
     const nodes = classifyNodes(config.proxies);
@@ -82,28 +82,46 @@ function createProxyGroups(nodes) {
     const autoGroup = {
         name: "Auto", type: "fallback",
         proxies: [...HK, ...TW, ...SG, ...JP, ...US, ...DE, ...Other]
-            .filter(n => /[12]\./i.test(n))
+            .filter(n => /[012]\./i.test(n))
     };
     const highMultiplierGroup = {name: "高倍率", type: "select", proxies: HighMultiplier};
 
     const serviceGroups = [
         {
             name: "YouTube", type: "fallback",
-            proxies: [...HK, ...TW, ...SG, ...JP, ...US].filter(n => /[123]\./i.test(n)).concat(["Default"])
+            proxies: [...HK, ...TW, ...SG, ...JP, ...US].filter(n => /[0123]\./i.test(n)).concat(["Default"])
         },
-        {name: "Google", type: "fallback", proxies: [...SG, ...TW, ...JP, ...US, ...Other].concat(["Default"])},
-        {name: "Gemini", type: "fallback", proxies: [...SG, ...JP, ...US, ...Other].concat(["Default"])},
-        {name: "ChatGPT", type: "fallback", proxies: [...SG, ...JP, ...US, ...Other].concat(["Default"])},
+        {
+            name: "Google", type: "fallback",
+            proxies: [...SG, ...TW, ...JP, ...US, ...Other].concat(["Default"])
+        },
+        {
+            name: "Gemini", type: "fallback",
+            proxies: [...SG, ...JP, ...US, ...Other].concat(["Default"])
+        },
+        {
+            name: "ChatGPT", type: "fallback",
+            proxies: [...SG, ...JP, ...US, ...Other].concat(["Default"])
+        },
         {
             name: "X", type: "fallback",
             proxies: [...US, ...JP, ...SG, ...TW, ...HK, ...DE, ...Other].concat(["Default"])
         },
-        {name: "Telegram", type: "url-test", proxies: [...HK, ...TW, ...SG, ...JP].filter(n => /[123]\./i.test(n))},
-        {name: "BBC", type: "fallback", proxies: [...HK, ...SG, ...UK, ...DE, ...NL, ...JP, ...US, ...Other].concat(["Default"])},
-        {name: "Github", type: "fallback", proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[12]\./i.test(n)).concat(["Default"])},
+        {
+            name: "Telegram", type: "url-test",
+            proxies: [...HK, ...TW, ...SG, ...JP].filter(n => /[012]\./i.test(n))
+        },
+        {
+            name: "BBC", type: "fallback",
+            proxies: [...HK, ...SG, ...UK, ...DE, ...NL, ...JP, ...US, ...Other].concat(["Default"])
+        },
+        {
+            name: "Github", type: "fallback",
+            proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[012]\./i.test(n)).concat(["Default"])
+        },
         {
             name: "Twitch", type: "fallback",
-            proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[12]\./i.test(n)).concat(["Default"])
+            proxies: [...HK, ...SG, ...JP, ...TW, ...US, ...DE, ...Other].filter(n => /[012]\./i.test(n)).concat(["Default"])
         },
     ];
 
