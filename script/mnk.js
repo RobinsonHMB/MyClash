@@ -48,7 +48,7 @@ function classifyNodes(proxies) {
 
     for (const {name} of proxies) {
         const multiplier = name.match(/(?:^|[-\s])([0-9]+(?:\.[0-9]+)?)x(?:\s|\||-|$)/i);
-        if (multiplier && Number(multiplier[1]) > 5) {
+        if (multiplier && Number(multiplier[1]) > 3) {
             nodes.HighMultiplier.push(name);
             continue;
         }
@@ -89,23 +89,23 @@ function createProxyGroups(nodes) {
     const serviceGroups = [
         {
             name: "YouTube", type: "fallback",
-            proxies: [...HK, ...TW, ...SG, ...JP, ...US].filter(n => /[0123]\.|V6/i.test(n)).concat(["Default"])
+            proxies: [...HK, ...TW, ...SG, ...JP, ...US].filter(n => /[01]\.|V6/i.test(n)).concat(["Default"])
         },
         {
             name: "Google", type: "fallback",
-            proxies: [...SG, ...TW, ...JP, ...US, ...Other].concat(["Default"])
+            proxies: [...SG, ...TW, ...JP, ...US, ...Other].filter(n => /[012]\./i.test(n)).concat(["Default"])
         },
         {
             name: "Gemini", type: "fallback",
-            proxies: [...SG, ...JP, ...US, ...Other].concat(["Default"])
+            proxies: [...SG, ...JP, ...US, ...Other].filter(n => /[012]\./i.test(n)).concat(["Default"])
         },
         {
             name: "ChatGPT", type: "fallback",
-            proxies: [...SG, ...JP, ...US, ...Other].concat(["Default"])
+            proxies: [...SG, ...JP, ...US, ...Other].filter(n => /[012]\./i.test(n)).concat(["Default"])
         },
         {
             name: "X", type: "fallback",
-            proxies: [...US, ...JP, ...SG, ...TW, ...HK, ...DE, ...Other].concat(["Default"])
+            proxies: [...US, ...JP, ...SG, ...TW, ...HK, ...DE, ...Other].filter(n => /[012]\./i.test(n)).concat(["Default"])
         },
         {
             name: "Telegram", type: "url-test",
@@ -113,7 +113,7 @@ function createProxyGroups(nodes) {
         },
         {
             name: "BBC", type: "fallback",
-            proxies: [...HK, ...SG, ...UK, ...DE, ...NL, ...JP, ...US, ...Other].concat(["Default"])
+            proxies: [...HK, ...SG, ...UK, ...DE, ...NL, ...JP, ...US, ...Other].filter(n => /[012]\./i.test(n)).concat(["Default"])
         },
         {
             name: "Github", type: "fallback",
