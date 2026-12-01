@@ -82,7 +82,7 @@ function createProxyGroups(nodes) {
     const autoGroup = {
         name: "Auto", type: "fallback",
         proxies: [...HK, ...TW, ...SG, ...JP, ...US, ...DE, ...Other]
-            .filter(n => /[012]\.|V6/i.test(n))
+            .filter(n => /[01]\.|V6/i.test(n))
     };
     const highMultiplierGroup = {name: "高倍率", type: "select", proxies: HighMultiplier};
 
