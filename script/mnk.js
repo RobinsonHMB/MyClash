@@ -90,10 +90,12 @@ function createProxyGroups(nodes) {
         {
             name: "YouTube", type: "fallback",
             proxies: [...HK, ...TW, ...SG, ...JP, ...US].filter(n => /[012]\.|V6/i.test(n))
+                .push(...HK.filter(n => /[345678]\.|V6/i.test(n)))
         },
         {
             name: "Google", type: "fallback",
             proxies: [...SG, ...TW, ...JP, ...US, ...Other].filter(n => /[01]\./i.test(n))
+                .push(...HK.filter(n => /[345678]\.|V6/i.test(n)))
         },
         {
             name: "Gemini", type: "fallback",
@@ -105,7 +107,7 @@ function createProxyGroups(nodes) {
         },
         {
             name: "X", type: "fallback",
-            proxies: [...US, ...JP, ...SG, ...TW, ...HK, ...DE, ...Other].filter(n => /[012]\./i.test(n))
+            proxies: [...US, ...JP, ...SG, ...TW, ...HK, ...DE, ...Other].filter(n => /[012345]\./i.test(n))
         },
         {
             name: "Telegram", type: "url-test",
