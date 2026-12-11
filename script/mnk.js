@@ -90,7 +90,7 @@ function createProxyGroups(nodes) {
         {
             name: "YouTube", type: "fallback",
             proxies: [...HK, ...TW, ...SG, ...JP, ...US].filter(n => /[012]\.|V6/i.test(n))
-
+                .push(...HK.filter(n => /[3456]\./i.test(n)))
         },
         {
             name: "Google", type: "fallback",
