@@ -1,6 +1,6 @@
 // noinspection SpellCheckingInspection
 // MNK
-// import config from './3.js'
+import config from './3.js'
 
 const countryRegex = {
     HK: /🇭🇰|香港/i,
@@ -31,7 +31,7 @@ const main = function (config) {
     );
 
     const nodes = classifyNodes(config.proxies);
-    console.log(nodes)
+    // console.log(nodes)
     config.proxies.push(...externalNodes);
     config["proxy-groups"] = createProxyGroups(nodes);
     config.rules = [...getRules(), "MATCH,Default"];
@@ -89,8 +89,8 @@ function createProxyGroups(nodes) {
     const serviceGroups = [
         {
             name: "YouTube", type: "fallback",
-            proxies: [...HK, ...TW, ...SG, ...JP, ...US].filter(n => /[012]\.|V6/i.test(n))
-                .push(...HK)
+            proxies: ([...HK, ...TW, ...SG, ...JP, ...US].filter(n => /[012]\.|V6/i.test(n)))
+                .concat(HK.filter(n => /[345678]\./i.test(n)))
         },
         {
             name: "Google", type: "fallback",
@@ -127,6 +127,7 @@ function createProxyGroups(nodes) {
         },
     ];
 
+    console.log(serviceGroups[0].proxies)
     const withTest = (group) => {
         const result = {
             ...group,
@@ -286,4 +287,4 @@ function addExternalNodes() {
     return [];
 }
 
-// main(config);
+main(config);
