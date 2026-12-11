@@ -1,6 +1,6 @@
 // noinspection SpellCheckingInspection
 // MNK
-import config from './3.js'
+// import config from './3.js'
 
 const countryRegex = {
     HK: /🇭🇰|香港/i,
@@ -96,7 +96,6 @@ function createProxyGroups(nodes) {
             name: "Google", type: "fallback",
             proxies: [...SG, ...TW, ...JP, ...US, ...Other].filter(n => /[01]\./i.test(n))
                 .concat(HighMultiplier)
-
         },
         {
             name: "Gemini", type: "fallback",
@@ -289,4 +288,4 @@ function addExternalNodes() {
     return [];
 }
 
-main(config);
+// main(config);
