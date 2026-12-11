@@ -128,7 +128,7 @@ function createProxyGroups(nodes) {
         },
     ];
 
-    console.log(serviceGroups[0].proxies)
+    // console.log(serviceGroups[0].proxies)
     const withTest = (group) => {
         const result = {
             ...group,
